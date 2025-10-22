@@ -10,8 +10,10 @@ version = "0.1.0"
 crate-type = ["cdylib"]
 
 [dependencies]
-napi        = "3.0.0"
-napi-derive = "3.0.0"
+napi = { version = "3.0.0", default-features = false, features = ["async", "error_anyhow"] }
+napi-derive = { version = "3.0.0", default-features = false, features = ["type-def", "strict"] }
+tokio = { version = "1.48.0", features = ["full"] }
+tokio-macros = "2.6.0"
 
 [build-dependencies]
 napi-build = "2"
